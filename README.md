@@ -16,7 +16,9 @@ and the website that shows them.
 
 ## Apps
 
-No apps have been released yet. The first one is in the works.
+| App | What it does | Alternative to | Status |
+|-----|--------------|----------------|--------|
+| [Decanter](https://github.com/mixutin/decanter) | Run Windows programs on your Mac with Wine | CrossOver | In progress |
 
 ## Adding an app: `apps.json`
 
@@ -30,6 +32,7 @@ runs `scripts/build.py`, which writes the app cards, structured data,
   "apps": {
     "example-app": {
       "name": "Example App",
+      "mirrors": "Some Mac App",
       "tagline": "One plain sentence about what it does.",
       "repo": "https://github.com/mixutin/example-app",
       "status": "in-progress",
@@ -44,6 +47,7 @@ runs `scripts/build.py`, which writes the app cards, structured data,
 | Field      | Required | Meaning |
 |------------|----------|---------|
 | `name`     | yes | Display name |
+| `mirrors`  | no  | The app it is a replica of, shown as "Alternative to …" |
 | `tagline`  | yes | One-line description, shown on the card and used by search engines |
 | `repo`     | yes | The app's GitHub repository (`https://` link) |
 | `status`   | no  | `idea`, `in-progress`, `beta` or `released` |

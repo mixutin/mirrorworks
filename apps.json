@@ -1,3 +1,13 @@
 {
-  "apps": {}
+  "apps": {
+    "decanter": {
+      "name": "Decanter",
+      "mirrors": "CrossOver",
+      "tagline": "Run Windows programs on your Mac. Each program gets its own isolated Wine bottle, with a native app and a command-line tool to manage them.",
+      "repo": "https://github.com/mixutin/decanter",
+      "status": "in-progress",
+      "category": "Utilities",
+      "platform": "macOS 13+"
+    }
+  }
 }

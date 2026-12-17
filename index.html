@@ -47,6 +47,28 @@
         "@id": "https://mixutin.github.io/mirrorworks/#org"
       },
       "inLanguage": "en"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Mirrorworks apps",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Decanter",
+            "description": "Run Windows programs on your Mac. Each program gets its own isolated Wine bottle, with a native app and a command-line tool to manage them. An open-source alternative to CrossOver.",
+            "operatingSystem": "macOS 13+",
+            "applicationCategory": "Utilities",
+            "url": "https://mixutin.github.io/mirrorworks/#decanter",
+            "codeRepository": "https://github.com/mixutin/decanter",
+            "author": {
+              "@id": "https://mixutin.github.io/mirrorworks/#org"
+            }
+          }
+        }
+      ]
     }
   ]
 }
@@ -156,8 +178,10 @@
   .app.span4 { grid-column: span 4; }
   .soon { grid-column: span 12; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; padding: 44px; }
   .soon h3 { font-size: 28px; }
-  .soon .ghosts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .soon .ghosts span { aspect-ratio: 1; border-radius: 22%; border: 1.5px dashed #b9c9c3; background: rgba(36,84,74,.04); }
+  .soon .ghosts, .more .ghosts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .more { background: transparent; border: 1.5px dashed #c4cfca; box-shadow: none; }
+  .more .ghosts { margin-top: 26px; max-width: 220px; }
+  .soon .ghosts span, .more .ghosts span { aspect-ratio: 1; border-radius: 22%; border: 1.5px dashed #b9c9c3; background: rgba(36,84,74,.04); }
 
   /* FAQ */
   .faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; }
@@ -219,7 +243,7 @@
       <p class="lede"><strong>Mirrorworks is a collection of open-source replicas of popular Mac apps.</strong> Each one is rebuilt from scratch as a native macOS app, and its source is on GitHub.</p>
       <div class="actions">
         <a class="btn" href="https://github.com/mixutin/mirrorworks">Follow Mirrorworks on GitHub</a>
-        <span class="note"><b aria-hidden="true"></b><!-- STATUS:START -->No apps released yet. The first one is in the works.<!-- STATUS:END --></span>
+        <span class="note"><b aria-hidden="true"></b><!-- STATUS:START -->First app in progress: Decanter.<!-- STATUS:END --></span>
       </div>
     </div>
     <div class="scene" aria-hidden="true">
@@ -259,12 +283,17 @@
     </div>
     <div class="cards">
 <!-- APPS:START -->
-      <article class="card soon rise">
-        <div>
-          <span class="num">Coming soon</span>
-          <h3>The first Mirrorworks app is being built.</h3>
-          <p>No apps have been released yet. Watch the <a href="https://github.com/mixutin/mirrorworks">Mirrorworks repository on GitHub</a> to hear when the first one ships.</p>
-        </div>
+      <article class="card app wide rise" id="decanter">
+        <div class="icon" aria-hidden="true">D</div>
+        <h3><a href="https://github.com/mixutin/decanter">Decanter</a></h3>
+        <p>Run Windows programs on your Mac. Each program gets its own isolated Wine bottle, with a native app and a command-line tool to manage them.</p>
+        <div class="meta"><span>Alternative to CrossOver</span><span class="st">In progress</span><span>Utilities</span><span>macOS 13+</span></div>
+        <div class="links"><a href="https://github.com/mixutin/decanter">Source on GitHub</a></div>
+      </article>
+      <article class="card narrow more rise">
+        <span class="num">Next</span>
+        <h3>More replicas on the way.</h3>
+        <p>Watch the <a href="https://github.com/mixutin/mirrorworks">Mirrorworks repository</a> to hear when the next one starts.</p>
         <div class="ghosts" aria-hidden="true"><span></span><span></span><span></span></div>
       </article>
 <!-- APPS:END -->

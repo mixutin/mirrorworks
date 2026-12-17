@@ -63,14 +63,16 @@ def render_cards(apps):
             '        <div class="ghosts" aria-hidden="true"><span></span><span></span><span></span></div>\n'
             "      </article>"
         )
-    # Two apps share a row 6/6, three or more go 4/4/4.
-    span = "span4" if len(apps) >= 3 else ""
+    # One app: wide card plus a "more coming" card. Two: 6/6. Three or more: 4/4/4.
+    span = {1: "wide"}.get(len(apps), "" if len(apps) == 2 else "span4")
     cards = []
     for app_id, a in apps.items():
         links = [f'<a href="{esc(a["repo"])}">Source on GitHub</a>']
         if a.get("download"):
             links.append(f'<a href="{esc(a["download"])}">Download</a>')
         meta = []
+        if a.get("mirrors"):
+            meta.append(f'<span>Alternative to {esc(a["mirrors"])}</span>')
         status = STATUS_LABELS.get(a.get("status"), a.get("status") or "")
         if status:
             meta.append(f'<span class="st">{esc(status)}</span>')
@@ -84,6 +86,15 @@ def render_cards(apps):
             f'        <p>{esc(a["tagline"])}</p>\n'
             f'        <div class="meta">{"".join(meta)}</div>\n'
             f'        <div class="links">{" · ".join(links)}</div>\n'
+            "      </article>"
+        )
+    if len(apps) == 1:
+        cards.append(
+            '      <article class="card narrow more rise">\n'
+            '        <span class="num">Next</span>\n'
+            "        <h3>More replicas on the way.</h3>\n"
+            f'        <p>Watch the <a href="{REPO}">Mirrorworks repository</a> to hear when the next one starts.</p>\n'
+            '        <div class="ghosts" aria-hidden="true"><span></span><span></span><span></span></div>\n'
             "      </article>"
         )
     return "\n".join(cards)
@@ -116,7 +127,8 @@ def render_ld(apps):
             app = {
                 "@type": "SoftwareApplication",
                 "name": a["name"],
-                "description": a["tagline"],
+                "description": a["tagline"]
+                + (f" An open-source alternative to {a['mirrors']}." if a.get("mirrors") else ""),
                 "operatingSystem": a.get("platform") or "macOS",
                 "applicationCategory": a.get("category") or "UtilitiesApplication",
                 "url": SITE + "#" + app_id,
@@ -137,8 +149,10 @@ def render_status(apps):
     if released:
         n = len(released)
         return f"{n} app{'s' if n != 1 else ''} released."
+    if len(apps) == 1:
+        return f"First app in progress: {next(iter(apps.values()))['name']}."
     if apps:
-        return "The first apps are in progress."
+        return f"{len(apps)} apps in progress."
     return "No apps released yet. The first one is in the works."
 
 
@@ -169,7 +183,8 @@ def render_llms(apps):
     ]
     if apps:
         for a in apps.values():
-            lines.append(f"- [{a['name']}]({a['repo']}): {a['tagline']}")
+            alt = f" Open-source alternative to {a['mirrors']}." if a.get("mirrors") else ""
+            lines.append(f"- [{a['name']}]({a['repo']}): {a['tagline']}{alt}")
     else:
         lines.append("- No apps released yet. The first one is in the works.")
     return "\n".join(lines) + "\n"
