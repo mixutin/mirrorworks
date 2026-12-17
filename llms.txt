@@ -1,0 +1,15 @@
+# Mirrorworks
+
+> Mirrorworks is an independent Nordic studio building native macOS apps from scratch, each one modelled on a familiar Mac tool and open source on GitHub.
+
+Mirrorworks apps are original code and are not affiliated with Apple or with the makers of any app that inspired them.
+
+## Links
+
+- [Website](https://mixutin.github.io/mirrorworks/): what Mirrorworks is, the app list and short answers to common questions
+- [GitHub repository](https://github.com/mixutin/mirrorworks): the master index of all Mirrorworks apps
+- [apps.json](https://mixutin.github.io/mirrorworks/apps.json): machine-readable list of every app and its repository
+
+## Apps
+
+- No apps released yet. The first one is in the works.
