@@ -19,8 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://mixutin.github.io/mirrorworks/"
 REPO = "https://github.com/mixutin/mirrorworks"
 DESCRIPTION = (
-    "Mirrorworks is an independent Nordic studio building native macOS apps from scratch, "
-    "each one modelled on a familiar Mac tool and open source on GitHub."
+    "Mirrorworks is a collection of open-source replicas of popular Mac apps, "
+    "rebuilt from scratch as native macOS apps with the source on GitHub."
 )
 STATUS_LABELS = {"idea": "Idea", "in-progress": "In progress", "beta": "Beta", "released": "Released"}
 

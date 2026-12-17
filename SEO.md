@@ -39,8 +39,8 @@ done by hand. Researched December 2026.
   All of it matches what is visible on the page.
 - Static HTML for all content (works for crawlers with no JavaScript).
 - The same one-line description everywhere (site, README, `llms.txt`,
-  structured data): *"Mirrorworks is an independent Nordic studio building
-  native macOS apps from scratch."* Keep using exactly this wording on every
+  structured data): *"Mirrorworks is a collection of open-source
+  replicas of popular Mac apps."* Keep using exactly this wording on every
   profile and listing so engines see one consistent entity.
 - Question headings with short answers (the Questions section).
 - `sitemap.xml`, `llms.txt` and `apps.json` regenerated on every change.

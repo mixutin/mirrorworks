@@ -2,9 +2,8 @@
 
 **Familiar Mac apps, rebuilt from scratch.**
 
-Mirrorworks is an independent Nordic software studio that builds native macOS
-apps. Each app is modelled on a Mac tool people already know, written from
-scratch as original code, and published with its source on GitHub.
+Mirrorworks is a collection of open-source replicas of popular Mac apps. Each
+one is rebuilt from scratch as a native macOS app, and its source is on GitHub.
 
 This repository is the master index: it holds the list of every Mirrorworks app
 and the website that shows them.
